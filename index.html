@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة الاشتراك</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* القائمة الزرقاء العلوي - كلها بجانب بعض */
+        .top-navbar {
+            background-color: #1e40af;
+            padding: 14px 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+            overflow-x: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .nav-links li {
+            display: flex;
+            align-items: center;
+        }
+
+        /* خط أسود رفيع فاصل بين الخانات */
+        .nav-links li:not(:last-child)::after {
+            content: "";
+            display: inline-block;
+            width: 1px;
+            height: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            margin: 0 14px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* العنوان بدون أي حدود أو إطار أبيض حول الرقم */
+        .page-breadcrumb {
+            text-align: right;
+            font-size: 17px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .inline-editable {
+            border: none !important;
+            outline: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            font-size: 17px;
+            font-weight: bold;
+            color: #1e293b;
+            width: 55px;
+            text-align: center;
+            font-family: inherit;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* المربع الكبير بالمنتصف */
+        .card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 30px 25px 25px 25px;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* علامة صح الفاخرة */
+        .check-wrapper {
+            position: relative;
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 15px auto;
+        }
+
+        .check-icon {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        .check-icon svg {
+            width: 38px;
+            height: 38px;
+            stroke: #ffffff;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+                transform: scale(1);
+            }
+            100% {
+                box-shadow: 0 12px 28px rgba(16, 185, 129, 0.5);
+                transform: scale(1.03);
+            }
+        }
+
+        .status-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #047857;
+            margin-bottom: 22px;
+            letter-spacing: -0.3px;
+        }
+
+        /* تفاصيل البيانات */
+        .info-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: right;
+            margin-bottom: 22px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px dashed #f1f5f9;
+            font-size: 15px;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .editable-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+            text-align: left;
+            padding: 3px 6px;
+            font-family: inherit;
+            width: 60%;
+        }
+
+        /* زر العودة */
+        .btn-control-panel {
+            display: block;
+            width: 100%;
+            background-color: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-control-panel:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط القائمة الزرقاء -->
+    <nav class="top-navbar">
+        <ul class="nav-links">
+            <li><a href="#">صفحة الاشتراك</a></li>
+            <li><a href="#">الصفحة الرئيسية</a></li>
+            <li><a href="#">المدفوعات</a></li>
+            <li><a href="#">التقارير</a></li>
+            <li><a href="#">الاعدادات</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        
+        <!-- العنوان بدون إطار حول الرقم -->
+        <div class="page-breadcrumb">
+            <span>الاشتراك في سهم</span>
+            <input type="text" class="inline-editable" value="1000">
+        </div>
+
+        <!-- المربع الكبير -->
+        <div class="card">
+            
+            <div class="check-wrapper">
+                <div class="check-icon">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="status-title">تم الاشتراك</div>
+
+            <!-- تفاصيل البيانات -->
+            <div class="info-group">
+                
+                <div class="info-row">
+                    <span class="info-label">مبلغ الاشتراك :</span>
+                    <input type="text" class="editable-input" value="500 جنيه">
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">اسم المشترك :</span>
+                    <input type="text" class="editable-input" value="محمد">
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">تاريخ العملية :</span>
+                    <input type="text" id="live-date" class="editable-input" value="">
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">الرقم المرجعي :</span>
+                    <input type="text" class="editable-input" value="7263638378">
+                </div>
+
+            </div>
+
+            <button class="btn-control-panel" onclick="alert('العودة للوحة التحكم')">
+                العودة للوحة التحكم
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('live-date').value = now.toLocaleDateString('ar-EG', options);
+        }
+
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    </script>
+
+</body>
+</html>
